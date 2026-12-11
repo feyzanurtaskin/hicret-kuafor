@@ -119,6 +119,18 @@ function normalizeText(text) {
     .replace(/[̀-ͯ]/g, "");
 }
 
+function setFieldError(input, errorElement, message) {
+  errorElement.textContent = message || "";
+  if (!input) {
+    return;
+  }
+  if (message) {
+    input.setAttribute("aria-invalid", "true");
+  } else {
+    input.removeAttribute("aria-invalid");
+  }
+}
+
 function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

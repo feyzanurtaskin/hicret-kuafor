@@ -89,18 +89,6 @@ function getBookingStatus(booking, now = new Date()) {
   return { id: "past", label: "Geçmiş" };
 }
 
-function setFieldError(input, errorElement, message) {
-  errorElement.textContent = message || "";
-  if (!input) {
-    return;
-  }
-  if (message) {
-    input.setAttribute("aria-invalid", "true");
-  } else {
-    input.removeAttribute("aria-invalid");
-  }
-}
-
 function validatePhoneInput(input) {
   if (input.value.trim() === "") {
     return "Telefon numaranı yaz.";
