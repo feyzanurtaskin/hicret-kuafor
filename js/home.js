@@ -137,7 +137,15 @@ function renderFlapBoard(text) {
 function showNextSlot() {
   const now = new Date();
   const nextSlot = getNextOpenSlot(now);
-  renderFlapBoard(`${describeDay(nextSlot, now)} ${timeFormatter.format(nextSlot)}`);
+  const time = timeFormatter.format(nextSlot);
+  renderFlapBoard(`${describeDay(nextSlot, now)} ${time}`);
+
+  const bookingLink = document.querySelector(".next-slot a");
+  if (bookingLink) {
+    const month = String(nextSlot.getMonth() + 1).padStart(2, "0");
+    const day = String(nextSlot.getDate()).padStart(2, "0");
+    bookingLink.href = `randevu.html?tarih=${nextSlot.getFullYear()}-${month}-${day}&saat=${encodeURIComponent(time)}`;
+  }
 }
 
 async function initHomePage() {
