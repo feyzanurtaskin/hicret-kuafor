@@ -1,4 +1,5 @@
 const THEME_STORAGE_KEY = "hicret-theme";
+const DATA_URL = "data/data.json";
 const rootElement = document.documentElement;
 const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 const desktopQuery = window.matchMedia("(min-width: 1024px)");
@@ -20,6 +21,106 @@ function writeStorage(key, value) {
   } catch (error) {
     return false;
   }
+}
+
+function readJsonStorage(key, fallbackValue) {
+  const storedValue = readStorage(key);
+  if (!storedValue) {
+    return fallbackValue;
+  }
+  try {
+    return JSON.parse(storedValue);
+  } catch (error) {
+    return fallbackValue;
+  }
+}
+
+function writeJsonStorage(key, value) {
+  return writeStorage(key, JSON.stringify(value));
+}
+
+let siteDataPromise = null;
+
+async function fetchSiteData() {
+  const response = await fetch(DATA_URL);
+  if (!response.ok) {
+    throw new Error(`Veri dosyası alınamadı (${response.status})`);
+  }
+  return response.json();
+}
+
+function loadSiteData() {
+  if (!siteDataPromise) {
+    siteDataPromise = fetchSiteData().catch((error) => {
+      siteDataPromise = null;
+      throw error;
+    });
+  }
+  return siteDataPromise;
+}
+
+function createElement(tagName, options = {}) {
+  const element = document.createElement(tagName);
+  if (options.className) {
+    element.className = options.className;
+  }
+  if (options.text !== undefined) {
+    element.textContent = options.text;
+  }
+  if (options.attributes) {
+    Object.entries(options.attributes).forEach(([name, value]) => {
+      element.setAttribute(name, value);
+    });
+  }
+  return element;
+}
+
+function showLoading(statusBox, message = "Yükleniyor…") {
+  statusBox.classList.remove("is-error");
+  const pole = createElement("span", { className: "barber-pole", attributes: { "aria-hidden": "true" } });
+  statusBox.replaceChildren(pole, createElement("span", { text: message }));
+}
+
+function showError(statusBox, message, onRetry) {
+  statusBox.classList.add("is-error");
+  statusBox.replaceChildren(createElement("span", { text: message }));
+
+  if (onRetry) {
+    const retryButton = createElement("button", {
+      className: "btn btn-small",
+      text: "Tekrar dene",
+      attributes: { type: "button" }
+    });
+    retryButton.addEventListener("click", onRetry);
+    statusBox.append(retryButton);
+  }
+}
+
+function clearStatus(statusBox) {
+  statusBox.classList.remove("is-error");
+  statusBox.replaceChildren();
+}
+
+const priceFormatter = new Intl.NumberFormat("tr-TR", {
+  style: "currency",
+  currency: "TRY",
+  maximumFractionDigits: 0
+});
+
+function formatPrice(amount) {
+  return priceFormatter.format(amount);
+}
+
+function normalizeText(text) {
+  return text
+    .toLocaleLowerCase("tr")
+    .replaceAll("ı", "i")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "");
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 function getPreferredTheme() {
