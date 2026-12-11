@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -55,11 +56,18 @@
 
     <section class="section compare-section" aria-labelledby="compare-title">
       <div class="container">
-        <h2 class="section-title" id="compare-title">Önce / Sonra</h2>
+        <h2 class="section-title" id="compare-title">Klasik mi, modern mi?</h2>
+        <p class="section-lead">Kaydırıcıyı sürükle, iki tarzı yan yana karşılaştır.</p>
         <div class="compare" id="compare">
-          <div class="compare-layer compare-before"></div>
-          <div class="compare-layer compare-after"></div>
-          <label class="visually-hidden" for="compare-range">Önce ve sonra görüntüsünü karşılaştır</label>
+          <figure class="compare-layer compare-before">
+            <img src="img/model-yana-tarama.webp" alt="Yana taranmış, düzgün hatlı klasik erkek saç kesimi" width="700" height="875">
+            <figcaption class="compare-label">Klasik</figcaption>
+          </figure>
+          <figure class="compare-layer compare-after">
+            <img src="img/model-fade.webp" alt="Enseden yukarı doğru kısalan modern fade kesim, arkadan görünüm" width="700" height="875">
+            <figcaption class="compare-label">Modern</figcaption>
+          </figure>
+          <label class="visually-hidden" for="compare-range">Klasik ve modern kesimi karşılaştır</label>
           <input class="compare-range" type="range" id="compare-range" min="0" max="100" value="50">
         </div>
       </div>
