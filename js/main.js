@@ -135,6 +135,72 @@ function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+const REVEAL_SELECTOR = [
+  ".section-title",
+  ".feature-card",
+  ".featured-card",
+  ".team-card",
+  ".faq-item",
+  ".cta-banner",
+  ".compare",
+  ".gallery-card",
+  ".booking-step",
+  ".booking-card",
+  ".contact-form",
+  ".contact-info",
+  ".lookup-form"
+].join(", ");
+
+function setupRevealOnScroll() {
+  const main = document.getElementById("main");
+  if (!main || prefersReducedMotion() || !("IntersectionObserver" in window)) {
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+  );
+
+  const prepare = (element) => {
+    if (element.classList.contains("reveal")) {
+      return;
+    }
+    const box = element.getBoundingClientRect();
+    if (box.top < window.innerHeight * 0.9 && box.bottom > 0) {
+      return;
+    }
+    const siblings = element.parentElement ? [...element.parentElement.children] : [];
+    const order = Math.max(siblings.indexOf(element), 0) % 4;
+    element.style.setProperty("--reveal-delay", `${order * 90}ms`);
+    element.classList.add("reveal");
+    observer.observe(element);
+  };
+
+  main.querySelectorAll(REVEAL_SELECTOR).forEach(prepare);
+
+  new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        if (!(node instanceof Element)) {
+          return;
+        }
+        if (node.matches(REVEAL_SELECTOR)) {
+          prepare(node);
+        }
+        node.querySelectorAll(REVEAL_SELECTOR).forEach(prepare);
+      });
+    });
+  }).observe(main, { childList: true, subtree: true });
+}
+
 function getPreferredTheme() {
   const storedTheme = readStorage(THEME_STORAGE_KEY);
   if (storedTheme === "light" || storedTheme === "dark") {
@@ -226,4 +292,5 @@ document.addEventListener("DOMContentLoaded", () => {
   applyTheme(rootElement.dataset.theme);
   setupThemeToggle();
   setupNavigation();
+  setupRevealOnScroll();
 });

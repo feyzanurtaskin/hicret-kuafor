@@ -162,5 +162,132 @@ async function initHomePage() {
   }
 }
 
+function setupSteamyMirror() {
+  const mirror = document.querySelector(".hero-mirror");
+  const canvas = document.getElementById("mirror-canvas");
+  const hint = mirror ? mirror.querySelector(".mirror-hint") : null;
+  if (!mirror || !canvas || !canvas.getContext) {
+    return;
+  }
+
+  const context = canvas.getContext("2d");
+  const reduceMotion = prefersReducedMotion();
+  const fogColor = "rgba(238, 232, 222, 0.82)";
+  let width = 0;
+  let height = 0;
+  let lastPoint = null;
+  let wipedDistance = 0;
+  let regrowTimer = null;
+
+  function paintFog(alpha) {
+    context.save();
+    context.globalCompositeOperation = "source-over";
+    context.globalAlpha = alpha;
+    context.fillStyle = fogColor;
+    context.fillRect(0, 0, width, height);
+
+    if (alpha === 1) {
+      const glow = context.createRadialGradient(width * 0.3, height * 0.25, 0, width * 0.3, height * 0.25, width * 0.9);
+      glow.addColorStop(0, "rgba(255, 255, 255, 0.35)");
+      glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+      context.fillStyle = glow;
+      context.fillRect(0, 0, width, height);
+
+      for (let index = 0; index < 140; index += 1) {
+        const radius = Math.random() * 2.2 + 0.4;
+        context.beginPath();
+        context.arc(Math.random() * width, Math.random() * height, radius, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, ${(Math.random() * 0.5 + 0.2).toFixed(2)})`;
+        context.fill();
+      }
+    }
+    context.restore();
+  }
+
+  function resizeCanvas() {
+    const box = canvas.getBoundingClientRect();
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = box.width;
+    height = box.height;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    paintFog(1);
+  }
+
+  function wipe(from, to) {
+    context.save();
+    context.globalCompositeOperation = "destination-out";
+    context.lineCap = "round";
+    context.lineJoin = "round";
+    context.lineWidth = Math.max(width * 0.16, 44);
+    context.strokeStyle = "rgba(0, 0, 0, 0.9)";
+    context.shadowColor = "rgba(0, 0, 0, 1)";
+    context.shadowBlur = 18;
+    context.beginPath();
+    context.moveTo(from.x, from.y);
+    context.lineTo(to.x, to.y);
+    context.stroke();
+    context.restore();
+
+    wipedDistance += Math.hypot(to.x - from.x, to.y - from.y);
+    if (wipedDistance > width * 2.5) {
+      mirror.classList.add("is-wiped");
+    }
+  }
+
+  function getPoint(event) {
+    const box = canvas.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  }
+
+  function handlePointerMove(event) {
+    const point = getPoint(event);
+    wipe(lastPoint || point, point);
+    lastPoint = point;
+  }
+
+  function handlePointerLeave() {
+    lastPoint = null;
+  }
+
+  function regrowFog() {
+    if (document.hidden) {
+      return;
+    }
+    paintFog(0.018);
+  }
+
+  resizeCanvas();
+  mirror.classList.add("is-ready");
+  if (hint) {
+    hint.textContent = window.matchMedia("(pointer: coarse)").matches
+      ? "Buğuyu silmek için parmağını gezdir"
+      : "Buğuyu silmek için imleçle üzerinde gezin";
+  }
+
+  canvas.addEventListener("pointermove", handlePointerMove);
+  canvas.addEventListener("pointerdown", handlePointerMove);
+  canvas.addEventListener("pointerleave", handlePointerLeave);
+  canvas.addEventListener("pointerup", handlePointerLeave);
+  canvas.addEventListener("pointercancel", handlePointerLeave);
+
+  if ("ResizeObserver" in window) {
+    let lastWidth = width;
+    new ResizeObserver(() => {
+      if (Math.abs(canvas.getBoundingClientRect().width - lastWidth) > 1) {
+        lastWidth = canvas.getBoundingClientRect().width;
+        resizeCanvas();
+      }
+    }).observe(canvas);
+  }
+
+  if (!reduceMotion) {
+    regrowTimer = window.setInterval(regrowFog, 140);
+    window.addEventListener("pagehide", () => window.clearInterval(regrowTimer));
+  }
+}
+
 showNextSlot();
+setupSteamyMirror();
 initHomePage();

@@ -618,8 +618,19 @@ html:not(.js) .nav-toggle {
   transform: translateX(-50%);
 }
 
+.mirror-canvas {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
 .hero-mirror.is-ready .mirror-hint {
   display: block;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.hero-mirror.is-wiped .mirror-hint {
+  opacity: 0;
 }
 
 .next-slot {
@@ -2339,6 +2350,91 @@ textarea {
   margin: 0;
 }
 
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  gap: 0.25rem;
+  width: min(calc(100% - 1.5rem), 420px);
+  padding: 0.4rem;
+  border: 1px solid rgba(244, 236, 220, 0.35);
+  border-radius: var(--radius-lg);
+  background: rgba(59, 42, 32, 0.72);
+  box-shadow: 0 14px 34px rgba(29, 22, 17, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateX(-50%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+
+.dock-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 52px;
+  padding: 0.4rem 0.25rem;
+  border-radius: calc(var(--radius-lg) - 0.4rem);
+  color: var(--color-cream);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.dock-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock-link:hover {
+  color: var(--color-mustard);
+}
+
+.dock-link:active {
+  transform: scale(0.94);
+}
+
+.dock-link[aria-current="page"] {
+  background: rgba(244, 236, 220, 0.14);
+  color: var(--color-mustard);
+}
+
+.dock-link-primary,
+.dock-link-primary:hover,
+.dock-link-primary[aria-current="page"] {
+  background: var(--color-brick);
+  color: var(--color-cream);
+}
+
+.dock-link:focus-visible {
+  outline: 3px solid var(--color-mustard);
+  outline-offset: 2px;
+}
+
+body:has(.dock) .footer-bottom {
+  padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 .not-found {
   text-align: center;
 }
@@ -2517,6 +2613,14 @@ textarea {
 
   .nav-toggle {
     display: none;
+  }
+
+  .dock {
+    display: none;
+  }
+
+  body:has(.dock) .footer-bottom {
+    padding-bottom: 1.25rem;
   }
 
   .header-inner {
