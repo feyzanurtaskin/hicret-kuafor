@@ -159,6 +159,8 @@ async function initHomePage() {
     faqList.replaceChildren(...data.faq.map(createFaqItem));
   } catch (error) {
     showError(featuredStatus, "İçerik şu an yüklenemedi. Bağlantını kontrol edip tekrar dene.", initHomePage);
+    teamList.replaceChildren(createElement("p", { className: "empty-state", text: "Ustalar şu an yüklenemedi." }));
+    faqList.replaceChildren(createElement("p", { className: "empty-state", text: "Sorular şu an yüklenemedi." }));
   }
 }
 

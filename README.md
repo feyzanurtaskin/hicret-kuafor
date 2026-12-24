@@ -31,19 +31,19 @@ Hicret Kuaför, İstanbul Sultangazi'deki bir erkek kuaförü için hazırlanmı
 | Tek CSS dosyası, :root değişkenleri | css/style.css:1 |
 | Flexbox ve Grid | css/style.css:80 (flex), :754 (grid) |
 | En az 2 kırılım noktası | css/style.css:2573 (768px), :2609 (1024px) |
-| Mobil menü | css/style.css:473, js/main.js:242 |
+| Mobil menü | css/style.css:473, js/main.js:255 |
 | Geçiş ve animasyonlar | css/style.css:87 (transition), :2462–2563 (keyframes) |
 | :hover ve :focus | css/style.css:123, :135 |
 | Harici JS, inline olay yok | js/ klasörü |
 | En az 3 olay türü | click, input, change, submit, keydown, storage — js/booking.js:941–949, js/my-bookings.js:241 |
-| JSON'dan createElement ile içerik | js/main.js:62, js/services.js:40 |
+| JSON'dan createElement ile içerik | js/main.js:75, js/services.js:40 |
 | Arama ve filtreleme | js/services.js:77, js/gallery.js:88 |
-| classList kullanımı | js/main.js:250 |
-| fetch ve async/await | js/main.js:44, js/booking.js:351, :563 |
-| Yükleniyor ve hata durumları | js/main.js:78, :84; js/services.js:171, :186 |
-| localStorage | js/main.js:9–19 (tema), js/gallery.js:138 (favoriler) |
+| classList kullanımı | js/main.js:263 |
+| fetch ve async/await | js/main.js:45, js/booking.js:351, :563 |
+| Yükleniyor ve hata durumları | js/main.js:91, :97; js/services.js:171, :186 |
+| localStorage | js/main.js:10–20 (tema), js/gallery.js:138 (favoriler) |
 | preventDefault ile doğrulama | js/booking.js:759, js/contact.js:320 |
-| Alan yanında hata mesajı | js/main.js:122 |
+| Alan yanında hata mesajı | js/main.js:135 |
 | Başarı geri bildirimi | js/booking.js:802, js/contact.js:366 |
 | Güvenlik: yalnızca textContent | innerHTML kullanılmadı |
 
@@ -51,7 +51,7 @@ Hicret Kuaför, İstanbul Sultangazi'deki bir erkek kuaförü için hazırlanmı
 
 | API | Kullanım | Dosya |
 |---|---|---|
-| data/data.json | Hizmetler, ustalar, galeri ve SSS içerikleri | js/main.js:44 |
+| data/data.json | Hizmetler, ustalar, galeri ve SSS içerikleri | js/main.js:45 |
 | Nager.Date | Türkiye resmî tatillerini takvimde kapatmak | js/booking.js:2 |
 | Open-Meteo | Randevu günü için İstanbul hava tahmini | js/booking.js:3 |
 | OpenStreetMap | İletişim sayfasındaki harita | iletisim.html:121 |
@@ -61,7 +61,7 @@ Hiçbir API anahtar gerektirmez.
 ## Notlar
 
 - Randevu ve iletişim formu bir sunucuya bağlı değildir. Kayıtlar tarayıcının localStorage alanında tutulur; bu yüzden randevu yalnızca alındığı cihazdan sorgulanabilir.
-- Siteyi yerelde açmak için bir yerel sunucu gerekir (fetch, file:// ile çalışmaz). Örnek: `python -m http.server`
+- Canlı sitede ve yerel sunucuda (ör. VS Code Live Server) veriler fetch ile data/data.json dosyasından okunur. index.html dosyasına çift tıklanarak açıldığında tarayıcı fetch'i engellediği için aynı verileri içeren data/data.js kullanılır.
 
 ## Performans
 

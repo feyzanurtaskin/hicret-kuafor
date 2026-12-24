@@ -1,5 +1,6 @@
 const THEME_STORAGE_KEY = "hicret-theme";
 const DATA_URL = "data/data.json";
+const OFFLINE_DATA_URL = "data/data.js";
 const rootElement = document.documentElement;
 const darkSchemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 const desktopQuery = window.matchMedia("(min-width: 1024px)");
@@ -49,9 +50,21 @@ async function fetchSiteData() {
   return response.json();
 }
 
+function loadOfflineSiteData() {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = OFFLINE_DATA_URL;
+    script.addEventListener("load", () => resolve(window.siteData));
+    script.addEventListener("error", () => reject(new Error("Yedek veri dosyası açılamadı")));
+    document.head.append(script);
+  });
+}
+
 function loadSiteData() {
   if (!siteDataPromise) {
-    siteDataPromise = fetchSiteData().catch((error) => {
+    const isOpenedFromDisk = window.location.protocol === "file:";
+    const request = isOpenedFromDisk ? loadOfflineSiteData() : fetchSiteData();
+    siteDataPromise = request.catch((error) => {
       siteDataPromise = null;
       throw error;
     });
