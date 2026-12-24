@@ -1,6 +1,6 @@
 # Hicret Kuaför
 
-**Canlı site:** https://hicret-kuafor.pages.dev  
+**Canlı site:** https://hicretkuafor.feyzanurtaskin.com  
 **GitHub deposu:** https://github.com/feyzanurtaskin/hicret-kuafor
 
 ## Proje amacı
