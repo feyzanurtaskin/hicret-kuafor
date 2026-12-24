@@ -85,4 +85,4 @@ Fotoğraflar Unsplash'ten alınmıştır: Nathon Oski, Jeppe Mønster, Mr Shave,
 
 ## Yapay zekâ kullanımı
 
-Bu projede bir yapay zekâ kodlama asistanından yararlanıldı. Asistan; sayfa yapısının planlanmasında, HTML, CSS ve JavaScript kodunun yazılmasında, hataların düzeltilmesinde, testlerde ve bu README'nin hazırlanmasında kullanıldı. Konu, içerik, tasarım ve fotoğraf seçimlerini ben yaptım; her aşamayı inceleyip onayladıktan sonra commit ettim ve siteyi yayına ben aldım. Tasarım için uberdesigner.ai'deki ücretsiz tasarımlardan fikir alındı; kod kopyalanmadı.
+Bu projede bir yapay zekâ kodlama asistanından yararlanıldı. Asistan; sayfa yapısının planlanmasında, HTML, CSS ve JavaScript kodunun ve site metinlerinin yazılmasında, hataların düzeltilmesinde, testlerde, commit'lerin hazırlanmasında ve bu README'nin yazılmasında kullanıldı. Konuyu ve işletme bilgilerini ben belirledim, tasarımı ve fotoğrafları sunulan seçenekler arasından ben seçtim; her aşama benim onayımla ilerledi ve siteyi yayına ben aldım. Tasarım için uberdesigner.ai'deki ücretsiz tasarımlardan fikir alındı; kod kopyalanmadı.
